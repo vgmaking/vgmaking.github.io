@@ -375,11 +375,11 @@ const CONFIG={
   snow:true,                       // 홈 화면에 눈
   resultRed:true,                  // 결과 화면: 빨간 배경 + 흰 눈 (false면 흰 배경)
   autoPrint:false,                 // 결과 화면에서 '영수증 출력하기' 버튼을 눌러야 인쇄 (자동 인쇄 끔)                  // 결과 화면이 뜨면 바로 인쇄 (크롬 --kiosk-printing 이면 인쇄 창 없이 출력)                  // 시그니처 로딩 시간
-  resultUrl:'https://minkimseoki1.github.io/fortune2027/',                    // 12/14 휴대폰 결과 페이지 주소(올린 뒤 채움, 예: 'https://○○.github.io/fortune/'). 비어 있으면 영수증에 QR 안 나옴
+  resultUrl:'https://vgmaking.github.io/',                    // 12/14 휴대폰 결과 페이지 주소(올린 뒤 채움, 예: 'https://○○.github.io/fortune/'). 비어 있으면 영수증에 QR 안 나옴
   idleResultSec:90,                // 결과 화면에서 손대지 않으면 처음으로
   idleInputSec:60,
-  coupon:{big:'10%',line:'현장 10% 할인 쿠폰',lead:'이벤트에 참여해 주신 모든 분께,<br>전 품목 10% 할인 쿠폰을 드립니다'},
-  event:'2026 공예트렌드페어 | COEX HALL A | B026'
+  coupon:{big:'10%',line:'현장 10% 추가 할인',lead:'이벤트에 참여해 주신 모든 분께,<br>전 품목 10% 할인 쿠폰을 드립니다'},
+  event:'2026 CRAFT TREND FAIR'   // 12/14 영수증 맨 위 (영수증 그리는 곳에 직접 적혀 있음)
 };
 
 /* ===================== 문구 (초안 · 한자 옆 한글 병기) =====================
@@ -938,7 +938,7 @@ function receiptHTML(r,screen=false){   // screen: 화면 속 영수증(제품 =
     +`<path d="M${X(1383)} ${Y(42)}H${X(57)}V${Y(785)}H${X(1383)}A${R} ${R} 0 0 1 ${X(1443)} ${Y(725)}V${Y(102)}A${R} ${R} 0 0 1 ${X(1383)} ${Y(42)}" fill="none" stroke="#000" stroke-width="${RCL.sw}" stroke-dasharray="${RCL.dash}"/>`
     +`<text x="${X(742)}" y="${Y(193)}" font-size="${RCL.M}" font-weight="400" text-anchor="middle">COUPON</text>`
     +`<text x="${X(763)}" y="${Y(555)}" font-size="${(390*k).toFixed(2)}" font-weight="400" text-anchor="middle">10%</text>`
-    +`<text x="${X(748)}" y="${Y(660)}" font-size="${RCL.S}" font-weight="400" text-anchor="middle">현장 10% 할인 쿠폰</text>`
+    +`<text x="${X(748)}" y="${Y(660)}" font-size="${RCL.S}" font-weight="400" text-anchor="middle">현장 10% 추가 할인</text>`
     +`<text transform="translate(${X(1656)} ${Y(432)}) rotate(-90)" font-size="${RCL.M}" font-weight="400" fill="#fff" text-anchor="middle">@vergum making</text>`;
    y=+Y(785);}
 
@@ -946,21 +946,22 @@ function receiptHTML(r,screen=false){   // screen: 화면 속 영수증(제품 =
   /* 12/14 쿠폰 아래: 쿠폰 사용법 (안내 두 줄은 뺌) */
   y+=21;text(y,'[ 10% 할인 쿠폰 사용법 ]',RCL.M,` font-weight="${RC_HEAD_W}"`);
   ['1. 인스타그램 @vergum_making 팔로우','2. @vergum_making 태그해서 공트페 스토리 올리기','3. 이 쿠폰과 스토리를 직원에게 보여 주기'].forEach(t=>{y+=13;text(y,esc(t),RCL.M,` letter-spacing="-.25"`);});
-  y+=12;text(y,'버금 메이킹 부스에서 사는 모든 제품 10% 할인',RCL.S);
+  y+=12;text(y,'버금 메이킹 부스에서 구매하는 모든 제품 10% 추가 할인',RCL.S);
   /* 12/14 휴대폰으로 결과 보기 QR (인쇄용에만, 결과 주소가 정해졌을 때만) */
   if(RESULT_URL&&!document.documentElement.classList.contains('phone')){const M=QR(RESULT_URL+'#'+resultCode(r)),n=M.length,u=QR_MOD,sz=n*u,qx=cx-sz/2,qy=y+4*u;let d='';
     const e=screen?0:QR_INK,w=(u-2*e).toFixed(3);M.forEach((row,yy)=>row.forEach((b,xx)=>{if(b)d+=`M${(qx+xx*u+e).toFixed(3)} ${(qy+yy*u+e).toFixed(3)}h${w}v${w}h-${w}z`;}));   // 검은 칸을 가장자리에서 QR_INK만큼 줄여 찍음(번짐 보정)
-    g+=`<path d="${d}" fill="#000" shape-rendering="crispEdges"/>`;y=qy+sz+4*u+2;text(y,'휴대폰으로 찍으면 내 운세를 다시 볼 수 있어요',RCL.S);}
+    g+=`<path d="${d}" fill="#000" shape-rendering="crispEdges"/>`;y=qy+sz+4*u+2;text(y,'휴대폰으로 QR을 찍으면 내 운세를 다시 볼 수 있어요',RCL.S);}
 
   /* ── 맨 아래: 디자인 그대로 (2027 · HAPPY NEW YEAR · @vergum_making) — 디자인에서 안내 끝(627.09)과의 간격 그대로 ── */
   const dy=y-627.09,UP=12,H=RC.H+dy-UP;   // UP: HAPPY NEW YEAR가 한 줄이 되며 줄어든 높이
   const id='c'+(++rcSeq);
-  return `<div class="rc"><svg viewBox="${RC_FULL?`0 0 ${RC.W}`:'9.4 0 208'} ${H.toFixed(2)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}t"><rect x="-10" y="-10" width="250" height="${134+10}"/></clipPath><clipPath id="${id}b"><rect x="-10" y="636" width="250" height="44"/></clipPath><clipPath id="${id}h"><rect x="90" y="680" width="50" height="13.5"/></clipPath><clipPath id="${id}n"><rect x="78" y="694" width="75" height="11.5"/></clipPath><clipPath id="${id}a"><rect x="-10" y="712" width="250" height="40"/></clipPath></defs>
+  return `<div class="rc"><svg viewBox="${RC_FULL?`0 0 ${RC.W}`:'9.4 0 208'} ${H.toFixed(2)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}t"><rect x="-10" y="-10" width="250" height="${112+10}"/></clipPath><clipPath id="${id}b"><rect x="-10" y="636" width="250" height="44"/></clipPath><clipPath id="${id}h"><rect x="90" y="680" width="50" height="13.5"/></clipPath><clipPath id="${id}n"><rect x="78" y="694" width="75" height="11.5"/></clipPath><clipPath id="${id}a"><rect x="-10" y="712" width="250" height="40"/></clipPath></defs>
     <rect x="0" y="0" width="${RC.W}" height="${H.toFixed(2)}" fill="#fff"/>
     <image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}t)"/>
+    <text x="${RCL.cx}" y="125.6" font-size="${RCL.L}" font-family="'Myriad Pro K','Myriad Pro',sans-serif" text-anchor="middle" fill="#231815">2026 CRAFT TREND FAIR</text>
     <g transform="translate(0 ${dy.toFixed(2)})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}b)"/>
-      <g transform="translate(-38.85 0)"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}h)"/></g>
-      <g transform="translate(21.95 ${-UP})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}n)"/></g>
+      <g transform="translate(${RCL.cx} 687.5) scale(.7) translate(${-RCL.cx} -687.5)"><g transform="translate(-38.85 0)"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}h)"/></g>
+      <g transform="translate(21.95 ${-UP})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}n)"/></g></g>
       <g transform="translate(0 ${-UP})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}a)"/></g></g><g font-family="'Noto Sans KR',sans-serif" font-weight="${RC_BODY}" fill="#000">${g}</g></svg></div>`;
 }
 
