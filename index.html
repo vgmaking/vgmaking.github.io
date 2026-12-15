@@ -412,10 +412,10 @@ const STEM_TEXT=[
 const prodFile=k=>k.startsWith('magnet-')?'magnet':k;
 /* 오행별 추천 후보 (오방색·그래픽 상징). 이미지: products/{key}.png 또는 .svg */
 const PRODUCTS={
- 0:[['fish-metalgreen','굿럭피쉬 메탈그린'],['magnet-green','복자석 그린'],['najeon-pine','나전칠기 소나무']],
- 1:[['fish-vividred','굿럭피쉬 비비드레드'],['fish-rosegold','굿럭피쉬 로즈골드'],['magnet-red','복자석 레드'],['najeon-peony','나전칠기 모란']],
- 2:[['fish-gold','굿럭피쉬 골드'],['fish-burntiron','굿럭피쉬 번트아이언'],['magnet-gold','복자석 골드']],
- 3:[['fish-white','굿럭피쉬 화이트'],['magnet-silver','복자석 실버'],['najeon-tiger','나전칠기 호랑이']],
+ 0:[['fish-metalgreen','굿럭피쉬 메탈그린'],['magnet-green','복자석'],['najeon-pine','나전칠기 소나무']],
+ 1:[['fish-vividred','굿럭피쉬 비비드레드'],['fish-rosegold','굿럭피쉬 로즈골드'],['magnet-red','복자석'],['najeon-peony','나전칠기 모란']],
+ 2:[['fish-gold','굿럭피쉬 골드'],['fish-burntiron','굿럭피쉬 번트아이언'],['magnet-gold','복자석']],
+ 3:[['fish-white','굿럭피쉬 화이트'],['magnet-silver','복자석'],['najeon-tiger','나전칠기 호랑이']],
  4:[['fish-black','굿럭피쉬 블랙'],['fish-metalblue','굿럭피쉬 메탈블루'],['najeon-plum','나전칠기 매화']]
 };
 
@@ -960,7 +960,7 @@ function receiptHTML(r,screen=false){   // screen: 화면 속 영수증(제품 =
     <image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}t)"/>
     <text x="${RCL.cx}" y="125.6" font-size="${RCL.L}" font-family="'Myriad Pro K','Myriad Pro',sans-serif" text-anchor="middle" fill="#231815">2026 CRAFT TREND FAIR</text>
     <g transform="translate(0 ${dy.toFixed(2)})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}b)"/>
-      <g transform="translate(${RCL.cx} 687.5) scale(.7) translate(${-RCL.cx} -687.5)"><g transform="translate(-38.85 0)"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}h)"/></g>
+      <g transform="translate(${RCL.cx} 687.5) scale(.63) translate(${-RCL.cx} -687.5)"><g transform="translate(-38.85 0)"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}h)"/></g>
       <g transform="translate(21.95 ${-UP})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}n)"/></g></g>
       <g transform="translate(0 ${-UP})"><image href="receipt-base.svg" x="0" y="0" width="${RC.W}" height="${RC.H}" clip-path="url(#${id}a)"/></g></g><g font-family="'Noto Sans KR',sans-serif" font-weight="${RC_BODY}" fill="#000">${g}</g></svg></div>`;
 }
