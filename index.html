@@ -407,15 +407,15 @@ const STEM_TEXT=[
   y27:'기회의 해',y27txt:'뜻밖의 곳에서 기회가 들어오는 해. 가볍게 움직일수록 잘 잡힌다.',idiom:'千載一遇',idiomK:'천재일우'}
 ];
 
-/* 제품 사진 (12/14): 굿럭피쉬·나전칠기는 제품별 사진, 복자석만 색과 상관없이 magnet.png 1장.
+/* 제품 사진 (12/15): 제품별 사진. 복자석은 화면엔 색별 사진(골드만 magnet.png), 종이 영수증엔 magnet.png 1장.
    나전칠기는 바탕이 검어서 영수증에는 색 반전한 najeon-*-rc.png를 씀(화면은 원본) */
-const prodFile=k=>k.startsWith('magnet-')?'magnet':k;
+const prodFile=k=>k==='magnet-gold'?'magnet':k,printFile=k=>k.startsWith('magnet-')?'magnet':k;
 /* 오행별 추천 후보 (오방색·그래픽 상징). 이미지: products/{key}.png 또는 .svg */
 const PRODUCTS={
- 0:[['fish-metalgreen','굿럭피쉬 메탈그린'],['magnet-green','복자석'],['najeon-pine','나전칠기 소나무']],
- 1:[['fish-vividred','굿럭피쉬 비비드레드'],['fish-rosegold','굿럭피쉬 로즈골드'],['magnet-red','복자석'],['najeon-peony','나전칠기 모란']],
- 2:[['fish-gold','굿럭피쉬 골드'],['fish-burntiron','굿럭피쉬 번트아이언'],['magnet-gold','복자석']],
- 3:[['fish-white','굿럭피쉬 화이트'],['magnet-silver','복자석'],['najeon-tiger','나전칠기 호랑이']],
+ 0:[['fish-metalgreen','굿럭피쉬 메탈그린'],['magnet-green','복자석 그린'],['najeon-pine','나전칠기 소나무']],
+ 1:[['fish-vividred','굿럭피쉬 비비드레드'],['fish-rosegold','굿럭피쉬 로즈골드'],['magnet-red','복자석 레드'],['najeon-peony','나전칠기 모란']],
+ 2:[['fish-gold','굿럭피쉬 골드'],['fish-burntiron','굿럭피쉬 번트아이언'],['magnet-gold','복자석 골드']],
+ 3:[['fish-white','굿럭피쉬 화이트'],['magnet-silver','복자석 실버'],['najeon-tiger','나전칠기 호랑이']],
  4:[['fish-black','굿럭피쉬 블랙'],['fish-metalblue','굿럭피쉬 메탈블루'],['najeon-plum','나전칠기 매화']]
 };
 
@@ -928,7 +928,7 @@ function receiptHTML(r,screen=false){   // screen: 화면 속 영수증(제품 =
   y+=17;text(y,`${esc(whyText(r))} <tspan font-weight="${RC_BOLD}">[${esc(r.prod[1])}]</tspan>`,RCL.M);
   const fish=r.prod[0].startsWith('fish-'),pw=fish?160:60,ph=fish?52:67.68,py=y+9;
   /* 12/14: 화면 = 원본 사진 / 인쇄 = 흑백 비트맵. 인쇄에서 굿럭피쉬는 색과 상관없이 골드(블랙 등은 감열지에서 안 보임), 나전칠기는 반전 없이 원래 검은 표지 */
-  const pimg=screen?`${prodFile(r.prod[0])}.png`:`products/${fish?'fish-gold':prodFile(r.prod[0])}.png`;
+  const pimg=screen?`${prodFile(r.prod[0])}.png`:`products/${fish?'fish-gold':printFile(r.prod[0])}.png`;
   g+=`<image href="${pimg}" x="${(cx-pw/2).toFixed(2)}" y="${py.toFixed(2)}" width="${pw}" height="${ph}" preserveAspectRatio="xMidYMid meet"${screen?'':' style="image-rendering:pixelated"'} onerror="if(!this.dataset.s){this.dataset.s=1;this.setAttribute('href',this.getAttribute('href').replace(/\\.png$/,'.svg'))}else this.remove()"/>`;
   y=py+ph+END_SEP;sep(y);
 
